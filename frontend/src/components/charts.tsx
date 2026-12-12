@@ -198,10 +198,10 @@ export function EnergyChart({
   const [ref, measured] = useWidth<HTMLElement>(720)
   const W = Math.max(280, measured)
   const compact = W < 520
-  const H = compact ? 240 : 300
-  const left = compact ? 44 : 52
+  const H = compact ? 248 : 308
+  const left = compact ? 48 : 56
   const right = 12
-  const top = 20
+  const top = 28
   const bottom = 34
   const plotW = W - left - right
   const plotH = H - top - bottom
@@ -262,7 +262,7 @@ export function EnergyChart({
           )
         })}
         <line x1={left} x2={W - right} y1={y(use)} y2={y(use)} className="use-line" />
-        <text x={W - right} y={y(use) - 8} textAnchor="end" className="use-label">
+        <text x={left} y={16} textAnchor="start" className="use-label">
           {labels.useLine(fmt(use))}
         </text>
       </svg>

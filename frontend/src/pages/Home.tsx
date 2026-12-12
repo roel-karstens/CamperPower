@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { EnergyChart, SystemDiagram } from '../components/charts'
+import { ExampleOutcome } from '../components/ExampleOutcome'
 import { GuideReel } from '../components/GuideReel'
 import { CoverPhoto, Photo } from '../components/Photo'
 import { Eyebrow } from '../components/ui'
@@ -18,14 +18,11 @@ import { NL_IRRADIATION, PERFORMANCE_RATIO } from '../lib/solar'
 export function HomePage() {
   const { locale } = useRouter()
   const t = homeCopy(locale)
-  const { fmt, fmt1, kwh } = useFormat()
+  const { fmt, fmt1 } = useFormat()
   const guides = useGuides()
   const months = monthNames(locale)
   usePageMeta(t.metaTitle, t.meta)
-  const example = useMemo(() => {
-    const s = initialState('tour')
-    return { state: s, result: calculate(s, locale) }
-  }, [locale])
+  const example = useMemo(() => calculate(initialState('tour'), locale), [locale])
   const maxH = Math.max(...NL_IRRADIATION)
   const july = 100 * NL_IRRADIATION[6] * PERFORMANCE_RATIO
   const december = 100 * NL_IRRADIATION[11] * PERFORMANCE_RATIO
@@ -43,10 +40,10 @@ export function HomePage() {
             <Link href="/configurator" className="btn btn-primary btn-lg">
               {t.cta}
             </Link>
-            <Link href="/accu-leeg" className="btn btn-secondary btn-lg">
-              {t.flat}
-            </Link>
           </div>
+          <p className="hero-begin">
+            <span>{t.beginQ}</span> <Link href="/gidsen/verbruik-berekenen">{t.beginA}</Link>
+          </p>
           <ul className="hero-proof">
             {t.proof.map((item) => (
               <li key={item}>{item}</li>
@@ -55,73 +52,40 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="h-start">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="h-start">{t.startTitle}</h2>
-            <p>{t.startLead}</p>
+      <section className="section" aria-labelledby="h-get">
+        <div className="wrap home-split">
+          <div>
+            <Eyebrow>{t.getEyebrow}</Eyebrow>
+            <h2 id="h-get">{t.getTitle}</h2>
+            <ol className="get-list">
+              {t.gets.map((item) => (
+                <li key={item.h}>
+                  <b>{item.h}</b>
+                  <span>{item.p}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="card-grid cols-4">
-            {t.entries.map((e) => (
-              <Link key={e.href} href={e.href} className="card card-link entry">
-                <span className="card-title">{e.q}</span>
-                <span className="card-text">{e.a}</span>
-                <span className="card-cta">{e.cta} →</span>
-              </Link>
-            ))}
-          </div>
+          <ExampleOutcome />
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="h-example">
-        <div className="wrap">
-          <div className="story">
-            <Photo image={IMAGES.couple} sizes="(min-width: 960px) 38vw, 100vw" className="story-photo" />
-            <div>
-              <Eyebrow>{t.exampleEyebrow}</Eyebrow>
-              <h2 id="h-example">{t.exampleTitle}</h2>
-              <p>
-                {t.exampleBefore}
-                <strong>{kwh(example.result.dailyWh)}</strong>
-                {t.exampleAfter}
-              </p>
-              <dl className="stats">
-                <div>
-                  <dt>{t.useLabel}</dt>
-                  <dd>{kwh(example.result.dailyWh)}</dd>
-                </div>
-                <div className="is-mark">
-                  <dt>{t.batteryLabel}</dt>
-                  <dd>{fmt(example.result.battery.ah)} Ah</dd>
-                </div>
-                <div>
-                  <dt>{t.solarLabel}</dt>
-                  <dd>{fmt(example.result.solar.wp)} Wp</dd>
-                </div>
-              </dl>
-              <p className="source-line">
-                {t.source} <Link href="/methode">{t.method}</Link>.
-              </p>
-            </div>
-          </div>
-          <div className="example-grid">
-            <div className="panel">
-              <h3 className="panel-title">{t.system}</h3>
-              <SystemDiagram result={example.result} />
-            </div>
-            <div className="panel">
-              <h3 className="panel-title">{t.balance}</h3>
-              <EnergyChart
-                monthly={example.result.monthly}
-                travel={example.state.months}
-                designMonth={example.result.solar.designMonth}
-              />
-            </div>
-          </div>
-          <div className="center">
-            <Link href="/configurator" className="btn btn-primary">
-              {t.own}
-            </Link>
+      <section className="section section-tint" aria-labelledby="h-routes">
+        <div className="wrap route-wrap">
+          <Eyebrow>{t.routesEyebrow}</Eyebrow>
+          <h2 id="h-routes" className="sr-only">
+            {t.startTitle}
+          </h2>
+          <div className="route-list">
+            {t.entries.map((e) => (
+              <Link key={e.href} href={e.href} className="route">
+                <b>{e.q}</b>
+                <span>{e.a}</span>
+                <i>
+                  {e.cta} →
+                </i>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -132,7 +96,7 @@ export function HomePage() {
         <div className="wrap band-copy">
           <Eyebrow>{t.offgrid}</Eyebrow>
           <p className="band-stat" id="h-days">
-            {fmt1(example.result.battery.daysWithoutCharging)} {t.daysAfter}
+            {fmt1(example.battery.daysWithoutCharging)} {t.daysAfter}
           </p>
           <p>{t.daysBody}</p>
         </div>
