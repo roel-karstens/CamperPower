@@ -1,4 +1,6 @@
 /* eslint-disable react-refresh/only-export-components -- guide bodies sit next to the catalogue */
+import { TourUseBars } from '../components/ExampleBars'
+import { GuideMid } from '../components/GuideMid'
 import { CABLE_TABLE } from '../lib/calc'
 import { useFormat } from '../lib/format'
 import { Link } from '../lib/router'
@@ -16,11 +18,12 @@ function UseBody() {
         Every battery or solar calculation starts with one number: how much energy do you use in a day? That is watt-hours
         (Wh). A 40 watt appliance left on for 12 hours uses 480 Wh.
       </p>
+      <TourUseBars />
+      <GuideMid href="/configurator" label="Calculate your use" />
       <h2>The formula</h2>
       <p className="formula">daily use (Wh) = power (W) × hours per day</p>
       <p>
-        Add that up for every appliance and you have your daily use. A couple with a fridge, lights, phones, a water pump
-        and a laptop usually lands between 600 and 900 Wh.
+        Add that up for every appliance and you have your daily use.
       </p>
       <h2>Three traps</h2>
       <h3>1. The fridge does not run all the time</h3>
@@ -82,6 +85,7 @@ function SolarBody() {
         system efficiency for heat, dirt, shade and cables. A choice of solar region is not in yet, so these are not
         figures for Scandinavia or southern Europe.
       </p>
+      <GuideMid href="/configurator" label="Calculate your solar" />
       <h2>Design for your darkest travel month</h2>
       <p>
         Travelling from April to September? September decides how much panel you need, not July. In summer you then have
@@ -149,6 +153,7 @@ function BatteryBody() {
         </table>
       </div>
       <p className="muted small">Typical values. Always check the datasheet of the specific battery.</p>
+      <GuideMid href="/lithium-check" label="Do the lithium check" />
       <h2>When is AGM still the right choice?</h2>
       <p>
         If you mostly stay on campsites with a hook-up and you use little, a good AGM battery is cheaper and you do not
@@ -189,7 +194,8 @@ function DcdcBody() {
           <strong>Smart alternators.</strong> On Euro 6, usually from 2015, the engine lowers alternator voltage while
           you drive. An ordinary relay then charges almost nothing.
         </li>
-      </ol>
+        </ol>
+      <GuideMid href="/configurator" label="Calculate your chargers" />
       <h2>How large?</h2>
       <p>
         A rule of thumb: about 20 to 30% of the battery capacity. For 100 to 150 Ah, 30 A is enough. From 200 Ah, choose
@@ -223,6 +229,7 @@ function EblBody() {
         then no float at all. Older electroblocks often have no lithium setting. The battery then never fills, or it sits
         under voltage for weeks.
       </p>
+      <GuideMid href="/lithium-check" label="Do the lithium check" />
       <h2>What you can do</h2>
       <ol>
         <li>
@@ -262,6 +269,7 @@ function CableBody() {
         The 2 is there because the current goes out and back. Example: 30 A over 5 metres needs 2 × 5 × 30 × 0.0175 ÷
         0.38 = 13.8 mm². You then choose 16 mm².
       </p>
+      <GuideMid href="/configurator" label="Calculate your cables" />
       <h2>2. Current capacity</h2>
       <p>The cable must not run hot either. We use these conservative figures:</p>
       <div className="table-scroll">
@@ -319,7 +327,8 @@ function InstallBody() {
         <li>
           <strong>The right torque</strong> on battery posts and busbars. Too loose runs hot. Too tight cracks the post.
         </li>
-      </ol>
+        </ol>
+      <GuideMid href="/configurator" label="Size your system" />
       <h2>When do you call an electrician?</h2>
       <ul>
         <li>From about a 2000 W inverter, or currents above 150 A.</li>
@@ -349,6 +358,7 @@ function PowerBody() {
         <li>you do not want to alter the camper, or you rent or lease it;</li>
         <li>you also want the battery at home or in another vehicle.</li>
       </ul>
+      <GuideMid href="/powerstation-of-vast" label="Use the comparison" />
       <h2>A fixed system is better when…</h2>
       <ul>
         <li>you stay off grid for several days;</li>
@@ -369,13 +379,14 @@ function guide(
   slug: string,
   title: string,
   summary: string,
+  answer: string,
   minutes: number,
   image: ImageCredit | undefined,
   href: string,
   label: string,
   body: Guide['body'],
 ): Guide {
-  return { slug, title, summary, minutes, image, cta: cta(href, label), body }
+  return { slug, title, summary, answer, minutes, image, cta: cta(href, label), body }
 }
 
 export const GUIDES_EN: Guide[] = [
@@ -383,6 +394,7 @@ export const GUIDES_EN: Guide[] = [
     'verbruik-berekenen',
     'Work out your daily energy use',
     'It all starts with watts times hours. How to estimate it, and where the traps are.',
+    'A couple with a fridge, lights, phones, a water pump and a laptop usually lands between 600 and 900 Wh a day.',
     4,
     IMAGES.guideUse,
     '/configurator',
@@ -393,6 +405,7 @@ export const GUIDES_EN: Guide[] = [
     'zonnepanelen-op-je-camper',
     'How much solar do you need?',
     'Yield changes by a factor of ten across the year. Size the system for the right month.',
+    'In summer, 100 Wp produces about 400 Wh a day. In March and October that is half, and in December about a tenth.',
     5,
     IMAGES.guideSolar,
     '/configurator',
@@ -403,6 +416,7 @@ export const GUIDES_EN: Guide[] = [
     'lifepo4-of-agm',
     'LiFePO4 or AGM?',
     'Why so many people switch to lithium, and when AGM is still enough.',
+    'LiFePO4 is the safer lithium chemistry for a camper: lighter, and more of it is usable than AGM. On a campsite with a hook-up, AGM is often still enough.',
     4,
     IMAGES.guideBattery,
     '/lithium-check',
@@ -413,6 +427,7 @@ export const GUIDES_EN: Guide[] = [
     'dc-dc-lader',
     'DC-DC charger: charging while you drive',
     'Why lithium should not hang straight off the alternator, and what a smart alternator changes.',
+    'A DC-DC charger sits between the starter battery and the leisure battery, so lithium does not overload the alternator and a smart alternator still charges.',
     4,
     IMAGES.guideDrive,
     '/configurator',
@@ -423,6 +438,7 @@ export const GUIDES_EN: Guide[] = [
     'lithium-op-oude-ebl',
     'Lithium on an old electroblock',
     'Schaudt, Nordelettronica, CBE: what to check before you connect a lithium battery.',
+    'An older electroblock charges with a lead-acid profile. With lithium the battery then never fills, or it sits under voltage for too long.',
     5,
     IMAGES.guideOld,
     '/lithium-check',
@@ -433,6 +449,7 @@ export const GUIDES_EN: Guide[] = [
     'kabels-en-zekeringen',
     'Cables and fuses',
     'Cables that are too thin get hot and waste energy. How to pick the cross-section.',
+    'At 12 volts the currents are large. The cable has to carry that current without getting hot, and cover the distance without losing too much voltage.',
     5,
     IMAGES.guideCable,
     '/configurator',
@@ -443,6 +460,7 @@ export const GUIDES_EN: Guide[] = [
     'veilig-installeren',
     'Installing safely',
     'Five rules that prevent a fire, and when to hand the job to an electrician.',
+    'A lithium battery can deliver thousands of amps in a short circuit. Every positive cable therefore gets a fuse close to the battery.',
     4,
     IMAGES.guideInstall,
     '/configurator',
@@ -453,6 +471,7 @@ export const GUIDES_EN: Guide[] = [
     'powerstation-of-vaste-installatie',
     'Power station or a fixed system?',
     'A power station is easy. A fixed system charges better on the road. How to choose.',
+    'A power station fits up to about 500 Wh a day, and when you do not want to build anything in. A fixed system charges better on the road.',
     4,
     IMAGES.guidePower,
     '/powerstation-of-vast',

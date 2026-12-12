@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { TourUseBars } from '../components/ExampleBars'
+import { GuideMid } from '../components/GuideMid'
 import { Link } from '../lib/router'
 import { fmt } from '../lib/format'
 import { MONTHS_LONG, NL_IRRADIATION, PERFORMANCE_RATIO } from '../lib/solar'
@@ -11,6 +13,8 @@ export interface Guide {
   slug: string
   title: string
   summary: string
+  /** One plain sentence that answers the guide before the explanation. */
+  answer: string
   minutes: number
   image?: ImageCredit
   cta: { href: string; label: string }
@@ -27,6 +31,7 @@ export const GUIDES: Guide[] = [
     slug: 'verbruik-berekenen',
     title: 'Je dagverbruik berekenen',
     summary: 'Alles begint bij watt × uur. Zo schat je het goed in, en hier zitten de valkuilen.',
+    answer: 'Een stel met koelkast, verlichting, telefoons, waterpomp en laptop komt meestal op 600 tot 900 Wh per dag.',
     minutes: 4,
     image: IMAGES.guideUse,
     cta: { href: '/configurator', label: 'Bereken je verbruik' },
@@ -36,11 +41,12 @@ export const GUIDES: Guide[] = [
           Elke berekening van accu of zonnepaneel begint bij één getal: hoeveel energie gebruik je per dag? Dat druk je uit
           in wattuur (Wh). Een apparaat van 40 watt dat 12 uur aan staat, gebruikt 480 Wh.
         </p>
+        <TourUseBars />
+        <GuideMid href="/configurator" label="Bereken je verbruik" />
         <h2>De formule</h2>
         <p className="formula">verbruik (Wh) = vermogen (W) × uren per dag</p>
         <p>
-          Tel dat op voor alle apparaten en je hebt je dagverbruik. Een stel met koelkast, verlichting, telefoons, waterpomp
-          en een laptop komt meestal op 600 tot 900 Wh.
+          Tel dat op voor alle apparaten en je hebt je dagverbruik.
         </p>
         <h2>Drie valkuilen</h2>
         <h3>1. De koelkast draait niet continu</h3>
@@ -70,6 +76,7 @@ export const GUIDES: Guide[] = [
     slug: 'zonnepanelen-op-je-camper',
     title: 'Hoeveel zonnepaneel heb je nodig?',
     summary: 'De opbrengst verschilt per maand een factor tien. Zo reken je met de juiste maand.',
+    answer: 'In de zomer levert 100 Wp ongeveer 400 Wh per dag. In maart en oktober de helft, in december een tiende.',
     minutes: 5,
     image: IMAGES.guideSolar,
     cta: { href: '/configurator', label: 'Bereken je zonnepanelen' },
@@ -104,6 +111,7 @@ export const GUIDES: Guide[] = [
           Instraling: PVGIS, De Bilt, gemiddelde 2013–2020. Opbrengst inclusief {fmt(PERFORMANCE_RATIO * 100)}%
           systeemrendement voor warmte, vuil, schaduw en kabels.
         </p>
+        <GuideMid href="/configurator" label="Bereken je zonnepanelen" />
         <h2>Ontwerp op je donkerste reismaand</h2>
         <p>
           Reis je van april tot september? Dan bepaalt september hoeveel paneel je nodig hebt, niet juli. In de zomer heb je
@@ -127,6 +135,8 @@ export const GUIDES: Guide[] = [
     slug: 'lifepo4-of-agm',
     title: 'LiFePO4 of AGM?',
     summary: 'Waarom bijna iedereen naar lithium overstapt, en wanneer AGM nog volstaat.',
+    answer:
+      'LiFePO4 is de veilige lithiumsoort voor campers: lichter en meer bruikbaar dan AGM. Op een camping met walstroom volstaat AGM vaak nog.',
     minutes: 4,
     image: IMAGES.guideBattery,
     cta: { href: '/lithium-check', label: 'Doe de lithium-check' },
@@ -156,6 +166,7 @@ export const GUIDES: Guide[] = [
           </table>
         </div>
         <p className="muted small">Typische waarden. Kijk altijd naar het datablad van de specifieke accu.</p>
+        <GuideMid href="/lithium-check" label="Doe de lithium-check" />
         <h2>Wanneer is AGM nog prima?</h2>
         <p>
           Sta je vooral op campings met walstroom en gebruik je weinig? Dan is een goede AGM-accu goedkoper en hoef je niets
@@ -178,6 +189,8 @@ export const GUIDES: Guide[] = [
     slug: 'dc-dc-lader',
     title: 'DC-DC-lader: laden tijdens het rijden',
     summary: 'Waarom lithium niet direct aan de dynamo mag, en wat een slimme dynamo verandert.',
+    answer:
+      'Een DC-DC-lader zit tussen startaccu en woonaccu, zodat lithium de dynamo niet leegtrekt en een slimme dynamo toch laadt.',
     minutes: 4,
     image: IMAGES.guideDrive,
     cta: { href: '/configurator', label: 'Bereken je laders' },
@@ -201,6 +214,7 @@ export const GUIDES: Guide[] = [
             rijden. Een gewoon relais laadt dan bijna niets.
           </li>
         </ol>
+        <GuideMid href="/configurator" label="Bereken je laders" />
         <h2>Hoe groot?</h2>
         <p>
           Een vuistregel: ongeveer 20 tot 30% van je accucapaciteit. Voor 100 tot 150 Ah is 30 A genoeg, vanaf 200 Ah kies je
@@ -223,6 +237,7 @@ export const GUIDES: Guide[] = [
     slug: 'lithium-op-oude-ebl',
     title: 'Lithium op een oude EBL',
     summary: 'Schaudt, Nordelettronica, CBE: wat je moet weten voor je een lithiumaccu aansluit.',
+    answer: 'Een oud elektroblok laadt op een loodprofiel. Met lithium raakt de accu dan niet vol, of hij staat te lang onder spanning.',
     minutes: 5,
     image: IMAGES.guideOld,
     cta: { href: '/lithium-check', label: 'Doe de lithium-check' },
@@ -238,6 +253,7 @@ export const GUIDES: Guide[] = [
           maar daarna geen druppellading. Oudere EBL’s hebben vaak geen lithiumstand. De accu raakt dan niet vol, of staat
           wekenlang onder spanning.
         </p>
+        <GuideMid href="/lithium-check" label="Doe de lithium-check" />
         <h2>Wat kun je doen?</h2>
         <ol>
           <li>
@@ -264,6 +280,7 @@ export const GUIDES: Guide[] = [
     slug: 'kabels-en-zekeringen',
     title: 'Kabels en zekeringen',
     summary: 'Te dunne kabels worden heet en kosten energie. Zo kies je de juiste doorsnede.',
+    answer: 'Bij 12 volt lopen grote stromen. De kabel moet die stroom aankunnen zonder heet te worden, en de afstand zonder te veel spanning te verliezen.',
     minutes: 5,
     image: IMAGES.guideCable,
     cta: { href: '/configurator', label: 'Bereken je kabels' },
@@ -280,6 +297,7 @@ export const GUIDES: Guide[] = [
           De factor 2 is omdat de stroom heen én terug gaat. Voorbeeld: 30 A over 5 meter vraagt 2 × 5 × 30 × 0,0175 ÷ 0,38 =
           13,8 mm². Je kiest dan 16 mm².
         </p>
+        <GuideMid href="/configurator" label="Bereken je kabels" />
         <h2>2. Stroomcapaciteit</h2>
         <p>Daarnaast mag de kabel niet te warm worden. Wij rekenen voorzichtig met deze waarden:</p>
         <div className="table-scroll">
@@ -315,6 +333,7 @@ export const GUIDES: Guide[] = [
     slug: 'veilig-installeren',
     title: 'Veilig installeren',
     summary: 'De vijf regels die brand voorkomen, en wanneer je het aan een vakman overlaat.',
+    answer: 'Een lithiumaccu kan bij kortsluiting duizenden ampères leveren. Elke pluskabel krijgt daarom een zekering dicht bij de accu.',
     minutes: 4,
     image: IMAGES.guideInstall,
     cta: { href: '/configurator', label: 'Bereken je systeem' },
@@ -342,6 +361,7 @@ export const GUIDES: Guide[] = [
             <strong>Juiste aanhaalmoment</strong> op accupolen en busbars. Te los wordt heet, te vast breekt de pool.
           </li>
         </ol>
+        <GuideMid href="/configurator" label="Bereken je systeem" />
         <h2>Wanneer schakel je een vakman in?</h2>
         <ul>
           <li>Bij een omvormer vanaf ongeveer 2000 W, of stromen boven 150 A.</li>
@@ -359,6 +379,8 @@ export const GUIDES: Guide[] = [
     slug: 'powerstation-of-vaste-installatie',
     title: 'Powerstation of vaste installatie?',
     summary: 'Een powerstation is makkelijk. Een vaste installatie laadt beter onderweg. Zo kies je.',
+    answer:
+      'Een powerstation past tot ongeveer 500 Wh per dag en als je niets wilt inbouwen. Een vaste installatie laadt beter onderweg.',
     minutes: 4,
     image: IMAGES.guidePower,
     cta: { href: '/powerstation-of-vast', label: 'Doe de keuzehulp' },
@@ -374,6 +396,7 @@ export const GUIDES: Guide[] = [
           <li>je niets aan je camper wilt veranderen, of hem huurt of leaset;</li>
           <li>je de accu ook thuis of in een andere auto wilt gebruiken.</li>
         </ul>
+        <GuideMid href="/powerstation-of-vast" label="Doe de keuzehulp" />
         <h2>Vaste installatie: beter als…</h2>
         <ul>
           <li>je meerdere dagen vrij staat;</li>

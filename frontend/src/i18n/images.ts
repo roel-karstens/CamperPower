@@ -18,7 +18,7 @@ const EN: Record<string, Partial<Pick<ImageCredit, 'alt' | 'title' | 'usedOn' | 
   couple: {
     alt: 'Two people sit with coffee in the doorway of a camper at sunrise.',
     title: 'Coffee at sunrise in the doorway',
-    usedOn: 'Home, example',
+    usedOn: 'Not placed (was the home example)',
     changes: 'WebP. 1600 px is a Lanczos upscale of a 1152 px source.',
     license: AI_LICENSE,
     sourceLabel: AI_SOURCE,
@@ -26,7 +26,7 @@ const EN: Record<string, Partial<Pick<ImageCredit, 'alt' | 'title' | 'usedOn' | 
   interior: {
     alt: 'Camper interior: wood, linen, a blanket and warm light, no electrics in view.',
     title: 'Warm camper interior',
-    usedOn: 'Home, how we work',
+    usedOn: 'Home, how we work; configurator, working-on-the-road profile',
     changes: 'WebP. 1600 px is a Lanczos upscale of a 1152 px source.',
     license: AI_LICENSE,
     sourceLabel: AI_SOURCE,
@@ -42,7 +42,7 @@ const EN: Record<string, Partial<Pick<ImageCredit, 'alt' | 'title' | 'usedOn' | 
   forest: {
     alt: 'A dark camper drives along a sandy track through a pine forest.',
     title: 'Camper on a forest track',
-    usedOn: 'Home, interlude',
+    usedOn: 'Home, interlude; configurator, touring profile',
     changes: 'WebP. 1600 px is a Lanczos upscale of a 1280 px source. A faint mark on the rear door was left in place.',
     license: AI_LICENSE,
     sourceLabel: AI_SOURCE,
@@ -50,7 +50,7 @@ const EN: Record<string, Partial<Pick<ImageCredit, 'alt' | 'title' | 'usedOn' | 
   night: {
     alt: 'A camper in the dark, the interior glowing warm under a starry sky.',
     title: 'Camper under the stars',
-    usedOn: 'Home, days without charging',
+    usedOn: 'Home, days without charging; configurator, off-grid profile',
     changes: 'WebP. 1600 px is a Lanczos upscale of a 1280 px source.',
     license: AI_LICENSE,
     sourceLabel: AI_SOURCE,
@@ -66,7 +66,7 @@ const EN: Record<string, Partial<Pick<ImageCredit, 'alt' | 'title' | 'usedOn' | 
   dyke: {
     alt: 'A camper stands by a Dutch dyke, lots of sky and a flat horizon.',
     title: 'Camper by a Dutch dyke',
-    usedOn: 'Method',
+    usedOn: 'Method; configurator, weekend profile',
     changes: 'WebP. 1600 px is a Lanczos upscale. A maker’s badge on the grille was retouched locally.',
     license: AI_LICENSE,
     sourceLabel: AI_SOURCE,

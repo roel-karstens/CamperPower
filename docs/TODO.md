@@ -11,6 +11,20 @@ Werklijst voor de website (frontend v2). Afgevinkte punten mogen weg zodra ze li
 - [x] Geen bronvermelding direct onder de foto's. Die staat alleen nog op de aparte pagina /beeldverantwoording (gelinkt in de footer).
 - [ ] Per foto akkoord geven in `docs/design/IMAGE-REGISTRY.md` (kolom "Approved by" staat op Pending).
 
+## Site-analyse december 2026
+
+Mockups staan in `docs/design/mockups-2026-12/`. De site volgt die voorstellen, in het Nederlands en onder `/en`.
+
+- [x] Resultaatpagina: eerst het antwoord in dagen, één knop naar de boodschappenlijst, schema, balans, kabels, checks en aannames ingeklapt.
+- [x] Gidsen: overzicht met de bestaande Pexels-foto’s (uniek per gids), kort antwoord, beeld, en halverwege een kaart naar de configurator of de bijbehorende tool. Geen AI-foto en geen koffiekop op een gids.
+- [x] Hero op één lijn met de contentkolom (ook op 1280px), tekst minimaal 13px, tikdoelen minimaal 44px, het verbruikslabel van de maandgrafiek staat boven de balken.
+- [x] Home: route voor nieuwkomers en een voorbeelduitkomst. De cijfers komen uit het profiel “rondreis” in de configurator en zijn als voorbeeld gelabeld.
+- [x] Boodschappenlijst: per onderdeel een zin in gewone taal, “Waar je op let” ingeklapt, op mobiel een balk om de lijst te bewaren of te printen. Geen affiliate-koopknop.
+- [x] Configurator: één vraag per scherm, met “Weet ik niet” en de standaard die de rekenmodule al gebruikte (profiel, mei–september, dagen, 400 Wp, 95 Ah, 5 m).
+- [x] Diagnose “accu leeg”: één vraag per scherm. “Weet ik niet” staat bij accutype, leeftijd, laden onderweg en bouwjaar, met wat die keuze in de bestaande score betekent.
+- [ ] Diagnose: “Weet ik niet” bij *wanneer* de accu leeg is, bij zonnepaneel en bij de omvormer. Die drie hebben geen “onbekend”-tak. Een stille standaard zou de waarschijnlijke oorzaak veranderen, dus dat hoort bij een aanpassing van de score, niet bij de schermen.
+- [ ] Apparaten in de configurator blijven één scherm waarop je aanvinkt. Eén apparaat per scherm zou de rekenmodule niet raken, maar het is een ander formulier dan de mockup laat zien.
+
 ## Uiterlijk
 
 - [x] UI-overhaul gemerged en live (PR #1, warm outdoor-uiterlijk).

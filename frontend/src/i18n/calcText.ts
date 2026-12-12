@@ -31,11 +31,11 @@ export function calcText(locale: Locale) {
       return {
         title: keep
           ? nl
-            ? 'Je huidige LiFePO4-accu'
-            : 'Your current LiFePO4 battery'
+            ? 'Je huidige accu (LiFePO4)'
+            : 'Your current battery (LiFePO4)'
           : nl
-            ? 'LiFePO4-accu'
-            : 'LiFePO4 battery',
+            ? 'Accu (LiFePO4)'
+            : 'Battery (LiFePO4)',
         spec: keep
           ? nl
             ? `${existingAh} Ah volstaat (nodig: ${ah} Ah)`
@@ -44,30 +44,34 @@ export function calcText(locale: Locale) {
             ? `${ah} Ah, 12,8 V, BMS ≥ ${bms} A`
             : `${ah} Ah, 12.8 V, BMS ≥ ${bms} A`,
         why:
-          limitedBy === 'current'
+          (nl ? 'De stroomtank: slaat alles op wat je opwekt. ' : 'The tank: it stores what you generate. ') +
+          (limitedBy === 'current'
             ? nl
               ? 'Groter dan je verbruik vraagt, zodat de accu de stroom voor de omvormer kan leveren.'
               : 'Larger than your daily use, so the battery can supply the inverter.'
             : nl
               ? `Ontworpen op ${reserveDays} ${days} zonder laden, met 10% marge onderin, afgerond naar een gangbare maat.`
-              : `Sized for ${reserveDays} ${days} without charging, with 10% left in reserve, then rounded up to a common size.`,
+              : `Sized for ${reserveDays} ${days} without charging, with 10% left in reserve, then rounded up to a common size.`),
       }
     },
     solar(wp: number, capped: boolean, designMonth: number, neededWp: number, roof: number) {
       const name = month(designMonth)
+      const make = nl ? 'Maken stroom uit zonlicht. ' : 'They turn sunlight into electricity. '
       let why: string
       if (capped) {
-        why = nl
-          ? `Zoveel past er op je dak. In ${name} is ${neededWp} Wp nodig.`
-          : `That is all that fits on the roof. In ${name} you would need ${neededWp} Wp.`
+        why =
+          make +
+          (nl
+            ? `Zoveel past er op je dak. In ${name} is ${neededWp} Wp nodig.`
+            : `That is all that fits on the roof. In ${name} you would need ${neededWp} Wp.`)
       } else if (roof > wp) {
-        why = nl
-          ? `Genoeg voor ${name}, je minst zonnige reismaand. Er past ${roof} Wp op je dak: meer paneel geeft marge voor dagen dat je stilstaat.`
-          : `Enough for ${name}, your least sunny travel month. The roof fits ${roof} Wp: more panel gives you margin on days you stay put.`
+        why =
+          make +
+          (nl
+            ? `Genoeg voor ${name}, je minst zonnige reismaand. Er past ${roof} Wp op je dak: meer paneel geeft marge voor dagen dat je stilstaat.`
+            : `Enough for ${name}, your least sunny travel month. The roof fits ${roof} Wp: more panel gives you margin on days you stay put.`)
       } else {
-        why = nl
-          ? `Genoeg voor ${name}, je minst zonnige reismaand.`
-          : `Enough for ${name}, your least sunny travel month.`
+        why = make + (nl ? `Genoeg voor ${name}, je minst zonnige reismaand.` : `Enough for ${name}, your least sunny travel month.`)
       }
       return {
         title: nl ? 'Zonnepanelen' : 'Solar panels',
@@ -77,11 +81,11 @@ export function calcText(locale: Locale) {
     },
     mppt(amps: number, wp: number, rawAmps: number) {
       return {
-        title: nl ? 'MPPT-zonnelaadregelaar' : 'MPPT solar controller',
+        title: nl ? 'Zonneladeregelaar (MPPT)' : 'Solar charge controller (MPPT)',
         spec: nl ? `${amps} A, ingang 75 of 100 V` : `${amps} A, 75 or 100 V input`,
         why: nl
-          ? `${wp} Wp ÷ 12,8 V ≈ ${rawAmps} A laadstroom.`
-          : `${wp} Wp ÷ 12.8 V ≈ ${rawAmps} A of charge current.`,
+          ? `Zorgt dat de panelen (${wp} Wp) de accu veilig laden. Dat is ongeveer ${rawAmps} A.`
+          : `Lets the panels (${wp} Wp) charge the battery safely. That is about ${rawAmps} A.`,
       }
     },
     dcdc(amps: number, euro6: TriState, wh: number) {
@@ -101,11 +105,11 @@ export function calcText(locale: Locale) {
         why:
           ebl === 'yes'
             ? nl
-              ? 'Alleen nodig als je EBL geen lithiumprofiel heeft.'
-              : 'Only needed when the electroblock has no lithium profile.'
+              ? 'Laadt de accu op de camping of thuis. Alleen nodig als je EBL geen lithiumprofiel heeft.'
+              : 'Charges the battery on a campsite or at home. Only needed when the electroblock has no lithium profile.'
             : nl
-              ? 'Volladen op de camping of thuis.'
-              : 'For a full charge on a campsite or at home.',
+              ? 'Laadt de accu op de camping of thuis.'
+              : 'Charges the battery on a campsite or at home.',
       }
     },
     inverter(watts: number, peakW: number) {
@@ -113,8 +117,8 @@ export function calcText(locale: Locale) {
         title: nl ? 'Omvormer' : 'Inverter',
         spec: nl ? `${watts} W zuivere sinus` : `${watts} W pure sine`,
         why: nl
-          ? `Voor je 230V-apparaten. Grootste piek: ${peakW} W.`
-          : `For your 230 V kit. Largest spike: ${peakW} W.`,
+          ? `Maakt 230 volt voor apparaten als je laptop. Grootste piek: ${peakW} W.`
+          : `Makes 230 volts for kit such as your laptop. Largest spike: ${peakW} W.`,
       }
     },
     monitor(shunt: number) {
@@ -133,8 +137,8 @@ export function calcText(locale: Locale) {
           ? `${mm2} mm² dikste kabel, hoofdzekering ${fuse} A`
           : `${mm2} mm² thickest cable, main fuse ${fuse} A`,
         why: nl
-          ? 'Elke plus-kabel krijgt een zekering zo dicht mogelijk bij de accu.'
-          : 'Every positive cable gets a fuse as close to the battery as possible.',
+          ? 'Verbinden alles veilig met elkaar. Elke plus-kabel krijgt een zekering zo dicht mogelijk bij de accu.'
+          : 'They join everything safely. Every positive cable gets a fuse as close to the battery as possible.',
       }
     },
     checks: {

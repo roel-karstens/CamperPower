@@ -263,8 +263,8 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   margin-left: 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -292,9 +292,9 @@ a:hover {
   display: inline-flex;
   align-items: center;
   padding: 0 10px;
-  min-height: 42px;
+  min-height: 44px;
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 650;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -375,18 +375,29 @@ a:hover {
 .hero-scrim {
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--bg) 94%, transparent) 0,
-    color-mix(in srgb, var(--bg) 90%, transparent) calc(38rem + var(--gutter)),
-    color-mix(in srgb, var(--bg) 18%, transparent) calc(58rem + var(--gutter)),
-    transparent 72rem
+    color-mix(in srgb, var(--bg) 97%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 92%, transparent) 36%,
+    color-mix(in srgb, var(--bg) 20%, transparent) 58%,
+    transparent 72%
   );
 }
 
 .hero-copy {
   position: relative;
   z-index: 1;
-  max-width: 36rem;
+  box-sizing: border-box;
+  width: min(100%, var(--wrap));
+  max-width: var(--wrap);
+  margin-inline: auto;
+  justify-self: center;
   padding: clamp(48px, 8vh, 96px) var(--gutter);
+}
+
+.hero-copy h1,
+.hero-copy .lead,
+.hero-copy .hero-begin,
+.hero-copy .hero-proof {
+  max-width: 36rem;
 }
 
 .hero-copy h1,
@@ -512,7 +523,7 @@ a:hover {
 
 .form-group {
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -772,8 +783,8 @@ a:hover {
 }
 
 .reel-btn {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -879,6 +890,7 @@ a:hover {
   }
 
   .hero-copy {
+    width: 100%;
     max-width: none;
     padding-top: 28px;
   }

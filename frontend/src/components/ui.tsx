@@ -17,6 +17,7 @@ export function ChoiceCards<T extends string>({
   value,
   onChange,
   columns = 3,
+  legendHidden = false,
 }: {
   legend: string
   hint?: string
@@ -24,11 +25,12 @@ export function ChoiceCards<T extends string>({
   value: T
   onChange: (v: T) => void
   columns?: 2 | 3 | 4
+  legendHidden?: boolean
 }) {
   const name = useId()
   return (
     <fieldset className="field">
-      <legend className="field-label">{legend}</legend>
+      <legend className={legendHidden ? 'sr-only' : 'field-label'}>{legend}</legend>
       {hint && <p className="field-hint">{hint}</p>}
       <div className={`choice-grid cols-${columns}`}>
         {options.map((o) => (
@@ -51,17 +53,19 @@ export function Segmented<T extends string | number>({
   options,
   value,
   onChange,
+  legendHidden = false,
 }: {
   legend: string
   hint?: string
   options: readonly { value: T; label: string }[]
   value: T
   onChange: (v: T) => void
+  legendHidden?: boolean
 }) {
   const name = useId()
   return (
     <fieldset className="field">
-      <legend className="field-label">{legend}</legend>
+      <legend className={legendHidden ? 'sr-only' : 'field-label'}>{legend}</legend>
       {hint && <p className="field-hint">{hint}</p>}
       <div className="segmented">
         {options.map((o) => (

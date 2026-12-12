@@ -55,8 +55,10 @@ Both are self-hosted, Latin only, `font-display: swap`. Headlines use optical si
 | h2 | `clamp(1.5rem, 2.4vw, 2rem)` | 520 |
 | Big stat | `clamp(1.7rem, 2.6vw, 2.35rem)` | 560 |
 | Body | 1.0625rem / 1.6 | 400 |
-| Eyebrow | 0.78rem, tracked uppercase | 600 |
+| Eyebrow | 0.8125rem (13px), tracked uppercase | 600 |
 | Small / source | 0.9rem | 400 |
+
+Nothing on screen is smaller than 13px. Controls that people tap are at least 44px on a phone.
 
 Numbers use tabular figures. A source line sits under every big number that is not just a label.
 

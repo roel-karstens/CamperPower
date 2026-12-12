@@ -62,7 +62,7 @@ export const IMAGES = {
     ratio: 4 / 3,
     widths: W16,
     title: 'Koffie bij zonsopkomst in de deuropening',
-    usedOn: 'Home, voorbeeld',
+    usedOn: 'Niet geplaatst (stond op de home bij het voorbeeld)',
     changes: 'WebP. 1600 px is een Lanczos-opschaling van een bron van 1152 px.',
   }),
   interior: ai({
@@ -72,7 +72,7 @@ export const IMAGES = {
     ratio: 4 / 3,
     widths: W16,
     title: 'Warm interieur van een camper',
-    usedOn: 'Home, hoe wij werken',
+    usedOn: 'Home, hoe wij werken; configurator, profiel werken onderweg',
     changes: 'WebP. 1600 px is een Lanczos-opschaling van een bron van 1152 px.',
   }),
   solarRoof: ai({
@@ -92,7 +92,7 @@ export const IMAGES = {
     ratio: 16 / 9,
     widths: W16,
     title: 'Camper op een bospad',
-    usedOn: 'Home, tussenstuk',
+    usedOn: 'Home, tussenstuk; configurator, profiel rondreis',
     changes: 'WebP. 1600 px is een Lanczos-opschaling van een bron van 1280 px. Een vaag merkteken op de achterdeur is blijven staan.',
   }),
   night: ai({
@@ -102,7 +102,7 @@ export const IMAGES = {
     ratio: 16 / 9,
     widths: W16,
     title: 'Camper onder de sterren',
-    usedOn: 'Home, dagen zonder laden',
+    usedOn: 'Home, dagen zonder laden; configurator, profiel vrij staan',
     changes: 'WebP. 1600 px is een Lanczos-opschaling van een bron van 1280 px.',
   }),
   vintage: ai({
@@ -122,7 +122,7 @@ export const IMAGES = {
     ratio: 16 / 9,
     widths: W16,
     title: 'Camper bij een Nederlandse dijk',
-    usedOn: 'Methode',
+    usedOn: 'Methode; configurator, profiel weekend',
     changes: 'WebP. 1600 px is een Lanczos-opschaling. Een fabrikantsbadge op de grille is lokaal geretoucheerd.',
   }),
   guideUse: stock({

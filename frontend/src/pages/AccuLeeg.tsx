@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ChoiceCards, Eyebrow } from '../components/ui'
+import { ChoiceCards } from '../components/ui'
 import { accuCopy, type AccuCopy } from '../i18n/accuCopy'
 import { usePageMeta } from '../lib/meta'
 import { Link } from '../lib/router'
@@ -94,101 +94,97 @@ function likelihood(score: number, top: number, first: boolean, text: AccuCopy):
 
 const QUESTIONS = 7
 
+const ORDER = ['when', 'kind', 'age', 'drive', 'year', 'solar', 'inverter'] as const
+
+function questionText(key: (typeof ORDER)[number], t: AccuCopy) {
+  const raw = { when: t.q1, kind: t.q2, age: t.q3, drive: t.q4, year: t.q5, solar: t.q6, inverter: t.q7 }[key]
+  return raw.replace(/^\d+\.\s*/, '')
+}
+
 export function AccuLeegPage() {
   const { locale } = useRouter()
   const t = accuCopy(locale)
   usePageMeta(t.metaTitle, t.meta)
   const [a, setA] = useState<Answers>({})
+  const [q, setQ] = useState(0)
   const [submitted, setSubmitted] = useState(false)
   const resultRef = useRef<HTMLHeadingElement>(null)
-  const answered = Object.values(a).filter(Boolean).length
-  const complete = answered === QUESTIONS
+  const key = ORDER[q]
   const set = <K extends keyof Answers>(k: K, v: Answers[K]) => setA((prev) => ({ ...prev, [k]: v }))
-  const causes = complete ? diagnose(a as Required<Answers>, t) : []
+  const complete = ORDER.every((k) => a[k])
+  const causes = submitted && complete ? diagnose(a as Required<Answers>, t) : []
   const top = causes[0]?.score ?? 1
+  const finish = () => {
+    setSubmitted(true)
+    requestAnimationFrame(() => resultRef.current?.focus())
+  }
 
   return (
     <div className="wrap page tool-page">
-      <header className="page-head">
-        <Eyebrow>{t.eyebrow}</Eyebrow>
-        <h1>{t.title}</h1>
-        <p className="lead">{t.lead}</p>
-      </header>
-
-      <div className="tool-layout">
+      {!submitted && (
         <form
-          className="tool-form"
+          className="tool-form wizard-single"
           onSubmit={(e) => {
             e.preventDefault()
-            setSubmitted(true)
-            requestAnimationFrame(() => resultRef.current?.focus())
+            if (q < ORDER.length - 1) setQ(q + 1)
+            else if (complete) finish()
           }}
         >
-          <h2 className="form-group">{t.groups.happens}</h2>
-          <ChoiceCards<When>
-            legend={t.q1}
-            columns={2}
-            value={a.when as When}
-            onChange={(v) => set('when', v)}
-            options={t.when}
-          />
-          <ChoiceCards<Kind>
-            legend={t.q2}
-            value={a.kind as Kind}
-            onChange={(v) => set('kind', v)}
-            options={t.kind}
-          />
-          <ChoiceCards<Age>
-            legend={t.q3}
-            columns={4}
-            value={a.age as Age}
-            onChange={(v) => set('age', v)}
-            options={t.age}
-          />
-          <h2 className="form-group">{t.groups.charge}</h2>
-          <ChoiceCards<DriveCharge>
-            legend={t.q4}
-            hint={t.q4hint}
-            value={a.drive as DriveCharge}
-            onChange={(v) => set('drive', v)}
-            options={t.drive}
-          />
-          <ChoiceCards<Year>
-            legend={t.q5}
-            hint={t.q5hint}
-            value={a.year as Year}
-            onChange={(v) => set('year', v)}
-            options={t.year}
-          />
-          <ChoiceCards<Solar>
-            legend={t.q6}
-            value={a.solar as Solar}
-            onChange={(v) => set('solar', v)}
-            options={t.solar}
-          />
-          <h2 className="form-group">{t.groups.inverter}</h2>
-          <ChoiceCards<Inverter>
-            legend={t.q7}
-            value={a.inverter as Inverter}
-            onChange={(v) => set('inverter', v)}
-            options={t.inverter}
-          />
-          <div className="tool-submit">
-            <button type="submit" className="btn btn-primary btn-lg" disabled={!complete}>
-              {t.submit}
+          <p className="q-step">{t.qStep(q + 1, QUESTIONS)}</p>
+          <div className="q-bar" aria-hidden="true">
+            <i style={{ width: `${((q + 1) / QUESTIONS) * 100}%` }} />
+          </div>
+          {q === 0 && <p className="lead">{t.lead}</p>}
+          <h1>{questionText(key, t)}</h1>
+          {key === 'when' && (
+            <ChoiceCards<When> legend={t.q1} legendHidden columns={2} value={a.when as When} onChange={(v) => set('when', v)} options={t.when} />
+          )}
+          {key === 'kind' && (
+            <ChoiceCards<Kind> legend={t.q2} legendHidden value={a.kind as Kind} onChange={(v) => set('kind', v)} options={t.kind} />
+          )}
+          {key === 'age' && (
+            <ChoiceCards<Age> legend={t.q3} legendHidden columns={2} value={a.age as Age} onChange={(v) => set('age', v)} options={t.age} />
+          )}
+          {key === 'drive' && (
+            <ChoiceCards<DriveCharge>
+              legend={t.q4}
+              legendHidden
+              hint={t.q4hint}
+              value={a.drive as DriveCharge}
+              onChange={(v) => set('drive', v)}
+              options={t.drive}
+            />
+          )}
+          {key === 'year' && (
+            <ChoiceCards<Year> legend={t.q5} legendHidden hint={t.q5hint} value={a.year as Year} onChange={(v) => set('year', v)} options={t.year} />
+          )}
+          {key === 'solar' && (
+            <ChoiceCards<Solar> legend={t.q6} legendHidden value={a.solar as Solar} onChange={(v) => set('solar', v)} options={t.solar} />
+          )}
+          {key === 'inverter' && (
+            <ChoiceCards<Inverter> legend={t.q7} legendHidden value={a.inverter as Inverter} onChange={(v) => set('inverter', v)} options={t.inverter} />
+          )}
+          <div className="wizard-nav">
+            {q > 0 ? (
+              <button type="button" className="btn btn-ghost" onClick={() => setQ(q - 1)}>
+                {t.backQ}
+              </button>
+            ) : (
+              <span />
+            )}
+            <button type="submit" className="btn btn-primary btn-lg" disabled={!a[key]}>
+              {q === ORDER.length - 1 ? t.submit : t.nextQ} →
             </button>
-            <span className="muted small" aria-live="polite">
-              {complete ? t.done : t.progress(answered, QUESTIONS)}
-            </span>
           </div>
         </form>
+      )}
 
         {submitted && complete && causes[0] && (
           <section className="tool-result" aria-labelledby="diag-result">
             <p className="eyebrow">{t.likely}</p>
-            <h2 id="diag-result" ref={resultRef} tabIndex={-1}>
+            <h1 id="diag-result" ref={resultRef} tabIndex={-1}>
               {causes[0].title}
-            </h2>
+            </h1>
             <p className="lead">{causes[0].why}</p>
             <h3>{t.what}</h3>
             <ul>
@@ -242,7 +238,6 @@ export function AccuLeegPage() {
             </div>
           </section>
         )}
-      </div>
     </div>
   )
 }
